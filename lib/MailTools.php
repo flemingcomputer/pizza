@@ -20,6 +20,7 @@ class MailTools
     function __construct()
     {
         $this->mail = new PHPMailer\PHPMailer\PHPMailer(true);
+        $this->mail->CharSet = 'UTF-8';
         $this->mail->isSMTP();
         $this->mail->SMTPAuth = $GLOBALS['pizza']['config']['smtpAuth'] ?? false;
         if ($this->mail->SMTPAuth)
